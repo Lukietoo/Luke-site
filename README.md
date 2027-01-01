@@ -39,6 +39,7 @@ npm install
 npm run dev
 npm run build
 npm run preview
+python3 scripts/check-dist.py   # after a build: broken links, paths missing /Luke-site
 ```
 
 ## Deployment
