@@ -1,0 +1,27 @@
+name: Build and check links
+
+# Runs on pull requests and branches other than main, so a broken link or a
+# path missing the /Luke-site base is caught before deploy.yml publishes it.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check internal links and base paths in dist/
+        run: python3 scripts/check-dist.py
